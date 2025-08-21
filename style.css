@@ -1,0 +1,584 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  background-color: #f5f3ee;
+  color: #3a3a3a;
+  line-height: 1.6;
+}
+
+/* -------Header------*/
+header {
+  width: 100%;
+  background-color: #ffffff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.nav-container {
+  max-width: 1100px;
+  margin: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+}
+
+.logo {
+  font-family: "Playfair Display", serif;
+  font-size: 1.8rem;
+  color: #8b5e3c;
+  font-weight: bold;
+}
+
+nav ul {
+  display: flex;
+  list-style: none;
+  gap: 2rem;
+}
+
+nav ul li a {
+  text-decoration: none;
+  color: #3a3a3a;
+  font-weight: 500;
+  position: relative;
+  transition: color 0.3s ease;
+}
+
+nav ul li a::after {
+  content: "";
+  position: absolute;
+  width: 0%;
+  height: 2px;
+  bottom: -4px;
+  left: 0;
+  background-color: #8b5e3c;
+  transition: width 0.3s ease;
+}
+
+nav ul li a:hover {
+  color: #8b5e3c;
+}
+
+nav ul li a:hover::after {
+  width: 100%;
+}
+
+/* ------------------------------
+   Hamburger Menu
+--------------------------------*/
+.hamburger {
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
+  gap: 5px;
+}
+
+.hamburger span {
+  display: block;
+  width: 25px;
+  height: 3px;
+  background-color: #8b5e3c;
+  border-radius: 2px;
+  transition: 0.3s;
+}
+
+/* Checkbox hack – کنترل نمایش منو */
+#menu-toggle {
+  display: none;
+}
+
+/*---------- Welcome Section---------*/
+.welcome-section {
+  height: 90vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 0 2rem;
+  background: linear-gradient(to bottom, #f5f3ee, #e6dfd3);
+}
+
+.welcome-text h1 {
+  font-family: "Playfair Display", serif;
+  font-size: 3rem;
+  color: #8b5e3c;
+  margin-bottom: 1rem;
+  opacity: 0;
+  animation: fadeInDown 1.5s forwards;
+}
+
+.welcome-text p {
+  font-size: 1.1rem;
+  max-width: 700px;
+  color: #5a5a5a;
+  opacity: 0;
+  animation: fadeInUp 1.5s 0.5s forwards;
+}
+
+/* ------------------------------
+   Animations
+--------------------------------*/
+@keyframes fadeInDown {
+  from {
+    transform: translateY(-50px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    transform: translateY(50px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* ------------------------------
+   About / City Gallery Section
+--------------------------------*/
+.about-section {
+  padding: 6rem 2rem;
+  background-color: #fdfaf5;
+}
+
+.about-text {
+  max-width: 800px;
+  margin: 0 auto 4rem auto;
+  text-align: center;
+}
+
+.about-text h2 {
+  font-family: "Playfair Display", serif;
+  font-size: 2.5rem;
+  color: #8b5e3c;
+  margin-bottom: 1rem;
+}
+
+.about-text p {
+  font-size: 1.2rem;
+  color: #5a5a5a;
+  line-height: 1.8;
+}
+
+.city-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2.5rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.city-card {
+  background-color: #fff8f0;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+}
+
+.city-card img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.city-card h3 {
+  font-family: "Playfair Display", serif;
+  font-size: 1.5rem;
+  color: #8b5e3c;
+  margin: 1rem;
+}
+
+.city-card p {
+  font-size: 1rem;
+  color: #5a5a5a;
+  margin: 0 1rem 1rem 1rem;
+}
+
+.city-card:hover {
+  transform: translateY(-10px) scale(1.03);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.city-card:hover img {
+  transform: scale(1.05);
+}
+
+.city-card {
+  opacity: 0;
+  transform: translateY(30px);
+  animation: fadeUp 0.8s forwards;
+}
+
+.city-card:nth-child(1) {
+  animation-delay: 0.2s;
+}
+.city-card:nth-child(2) {
+  animation-delay: 0.4s;
+}
+.city-card:nth-child(3) {
+  animation-delay: 0.6s;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ------- Places --------*/
+.city-day-section {
+  padding: 6rem 2rem;
+  background: linear-gradient(to bottom, #fdfaf5, #f5f3ee);
+}
+
+.city-day-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3rem;
+  max-width: 1000px;
+  margin: 0 auto;
+  flex-wrap: wrap;
+}
+
+.city-day-text {
+  flex: 1;
+  min-width: 280px;
+  opacity: 0;
+  animation: slideFadeIn 1s forwards;
+}
+
+.city-day-text h2 {
+  font-family: "Playfair Display", serif;
+  font-size: 2rem;
+  color: #8b5e3c;
+  margin-bottom: 1.5rem;
+}
+
+.city-day-text ul {
+  list-style: none;
+  padding: 0;
+}
+
+.city-day-text ul li {
+  font-size: 1.1rem;
+  color: #5a5a5a;
+  margin-bottom: 1rem;
+  opacity: 0;
+  transform: translateX(-30px);
+  animation: slideInFact 0.8s forwards;
+}
+
+.city-day-text ul li:nth-child(1) {
+  animation-delay: 0.3s;
+}
+.city-day-text ul li:nth-child(2) {
+  animation-delay: 0.5s;
+}
+.city-day-text ul li:nth-child(3) {
+  animation-delay: 0.7s;
+}
+
+.city-day-slider {
+  flex: 1;
+  min-width: 280px;
+  max-width: 400px;
+  height: 280px;
+  overflow: hidden;
+  border-radius: 15px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+  position: relative;
+}
+
+.city-day-slider .slides img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  position: absolute;
+  opacity: 0;
+  animation: slideFade 9s infinite;
+}
+
+.city-day-slider .slides img:nth-child(1) {
+  animation-delay: 0s;
+}
+.city-day-slider .slides img:nth-child(2) {
+  animation-delay: 3s;
+}
+.city-day-slider .slides img:nth-child(3) {
+  animation-delay: 6s;
+}
+
+@keyframes slideFade {
+  0% {
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  30% {
+    opacity: 1;
+  }
+  40% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes slideFadeIn {
+  from {
+    opacity: 0;
+    transform: translateX(-50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInFact {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* ------------------------------
+   Contact Section
+--------------------------------*/
+.contact-section {
+  padding: 6rem 2rem;
+  background: linear-gradient(to bottom, #fdfaf5, #f5f3ee);
+}
+
+.contact-section h2 {
+  text-align: center;
+  font-family: "Playfair Display", serif;
+  font-size: 2.5rem;
+  color: #8b5e3c;
+  margin-bottom: 0.8rem;
+}
+
+.contact-section p {
+  text-align: center;
+  font-size: 1.1rem;
+  color: #5a5a5a;
+  margin-bottom: 3rem;
+}
+
+.contact-content {
+  display: flex;
+  gap: 3rem;
+  max-width: 1000px;
+  margin: 0 auto;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+
+.contact-form {
+  flex: 1;
+  min-width: 280px;
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  opacity: 0;
+  animation: fadeSlideIn 1s forwards;
+}
+
+.contact-form input,
+.contact-form textarea {
+  padding: 0.8rem 1rem;
+  border: 2px solid #e6dfd3;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-family: "Roboto", sans-serif;
+  transition: all 0.3s ease;
+  resize: none;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  border-color: #8b5e3c;
+  box-shadow: 0 4px 15px rgba(139, 94, 60, 0.3);
+  outline: none;
+}
+
+.contact-form button {
+  padding: 0.8rem 1.5rem;
+  font-size: 1.1rem;
+  font-family: "Roboto", sans-serif;
+  color: #fff;
+  background-color: #8b5e3c;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.contact-form button:hover {
+  background-color: #a5744f;
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 6px 20px rgba(139, 94, 60, 0.3);
+}
+
+.contact-visual {
+  flex: 1;
+  min-width: 280px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.contact-visual img {
+  width: 100%;
+  max-width: 330px;
+  height: 300px;
+  object-fit: cover;
+  border-radius: 15px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.contact-visual img:hover {
+  transform: scale(1.05) translateY(-5px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+@keyframes fadeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---------Responsive---------*/
+@media (max-width: 480px) {
+  body {
+    padding: 0 1rem;
+  }
+
+  h1,
+  h2 {
+    font-size: 1.8rem;
+    text-align: center;
+  }
+
+  p,
+  li {
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+
+  .welcome-section h1 {
+    font-size: 2rem;
+  }
+
+  .welcome-section p {
+    font-size: 1rem;
+    text-align: center;
+    padding: 0 0.5rem;
+  }
+
+  @media (max-width: 480px) {
+    nav ul {
+      position: absolute;
+      top: 100%;
+      right: 0;
+      background-color: #ffffff;
+      flex-direction: column;
+      width: 200px;
+      border-radius: 0 0 10px 10px;
+      overflow: hidden;
+      max-height: 0;
+      transition: max-height 0.4s ease;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    nav ul li {
+      padding: 1rem;
+    }
+    #menu-toggle:checked + .hamburger + nav ul {
+      max-height: 500px;
+    }
+
+    .hamburger {
+      display: flex;
+    }
+  }
+
+  .gallery-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .project-card {
+    padding: 1rem;
+  }
+
+  .city-day-content {
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  .city-day-slider {
+    max-width: 100%;
+    height: 200px;
+  }
+
+  .city-day-visual img {
+    max-width: 100%;
+    height: 200px;
+  }
+
+  .contact-content {
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  .contact-visual img {
+    max-width: 100%;
+    height: 200px;
+  }
+
+  .contact-form input,
+  .contact-form textarea,
+  .contact-form button {
+    font-size: 1rem;
+  }
+
+  .city-day-text ul li {
+    font-size: 1rem;
+  }
+}
